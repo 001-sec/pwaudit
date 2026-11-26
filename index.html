@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pwaudit - local password strength auditor</title>
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8b949e;--acc:#58a6ff;--card:#161b22;--bord:#30363d}
+*{margin:0;box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2.6rem;letter-spacing:-1px}h1 span{color:var(--acc)}
+.tag{color:var(--mut);font-size:1.1rem;margin:8px 0 28px}
+pre{background:var(--card);border:1px solid var(--bord);border-radius:10px;padding:18px;overflow-x:auto;font-size:.9rem;margin:24px 0}
+code{font-family:"SF Mono",Menlo,monospace}.k{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--bord);border-radius:10px;padding:20px}
+.card h3{font-size:1rem;margin-bottom:6px}.card p{color:var(--mut);font-size:.9rem}
+.foot{color:var(--mut);font-size:.85rem;margin-top:40px;border-top:1px solid var(--bord);padding-top:20px}
+</style></head><body><div class="wrap">
+<h1>pw<span>audit</span></h1>
+<p class="tag">A password strength auditor that runs 100% locally. Entropy, crack time, and pattern findings - nothing ever leaves your machine.</p>
+<pre><code><span class="k">$</span> python3 pwaudit.py -f sample.txt
+  Score: 12/100 (very weak)  |  entropy 24.5 bits  |  offline crack: ~0.0 seconds
+  [critical] appears in the top-100 breached password list
+  [    high] contains a keyboard/alphabet sequence</code></pre>
+<div class="grid">
+<div class="card"><h3>Real crack estimates</h3><p>Entropy-based offline crack time against a 10-billion-guess/sec attacker, not a toy meter.</p></div>
+<div class="card"><h3>Pattern intelligence</h3><p>Top-100 breached list, leet-speak normalization, keyboard walks, years, repeated runs.</p></div>
+<div class="card"><h3>CI ready</h3><p>Batch mode with JSON output and exit codes enforces password policy in pipelines.</p></div>
+</div>
+<pre><code><span class="k">$</span> python3 pwaudit.py            # hidden interactive prompt, zero telemetry</code></pre>
+<p class="foot">All analysis happens on your machine. MIT License.</p>
+</div></body></html>
